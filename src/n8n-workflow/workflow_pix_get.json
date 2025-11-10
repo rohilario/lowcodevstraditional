@@ -1,0 +1,72 @@
+{
+  "name": "PIX Participants GET (BrasilAPI) - Interval 5min",
+  "nodes": [
+    {
+      "id": "Interval-Node",
+      "name": "Interval",
+      "type": "n8n-nodes-base.interval",
+      "typeVersion": 1,
+      "position": [
+        320,
+        300
+      ],
+      "parameters": {
+        "unit": "minutes",
+        "interval": 5
+      }
+    },
+    {
+      "id": "HTTP-Request-Node",
+      "name": "GET PIX Participants",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 2,
+      "position": [
+        580,
+        300
+      ],
+      "parameters": {
+        "url": "https://brasilapi.com.br/api/pix/v1/participants",
+        "method": "GET",
+        "responseFormat": "json"
+      }
+    },
+    {
+      "id": "Console-Node",
+      "name": "Log no Console",
+      "type": "n8n-nodes-base.function",
+      "typeVersion": 1,
+      "position": [
+        860,
+        300
+      ],
+      "parameters": {
+        "functionCode": "console.log(items);\nreturn items;"
+      }
+    }
+  ],
+  "connections": {
+    "Interval-Node": {
+      "main": [
+        [
+          {
+            "node": "GET PIX Participants",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GET PIX Participants": {
+      "main": [
+        [
+          {
+            "node": "Log no Console",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false
+}
